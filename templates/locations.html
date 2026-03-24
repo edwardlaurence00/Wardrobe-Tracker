@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Locations
+{% endblock %}
+
+{% block main %}
+
+    <h2 class="blue"> My Locations</h2>
+
+    <table class="main-table" border="2">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for location in locations %}
+        <tr>
+            <td>{{ location.name }}</td>
+            <td>
+                <form action="/delete_location" method="post" style="display:inline;">
+                    <input type="hidden" name="location_id" value="{{ location.id }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+    <h3 class="add blue">Add new location</h3>
+    <form action="/locations" method="post">
+        <input type="text" name="name" placeholder="Location name" required>
+        <button type="submit">Add</button>
+    </form>
+
+{% endblock %}

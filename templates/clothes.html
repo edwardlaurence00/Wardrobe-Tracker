@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Clothes
+{% endblock %}
+
+{% block main %}
+
+    <h2 class="blue"> My Clothes</h2>
+
+    <table class="main-table" border="2">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in clothes %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.location_name }}</td>
+            <td>
+                <form action="/delete_clothes" method="post" style="display:inline;">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+    <h3 class="add blue">Add new clothes</h3>
+    <form action="/clothes" method="post">
+        <input type="text" name="name" placeholder="item name" required>
+        <input type="text" name="description" placeholder="Clothing description">
+
+        <select name="location_id" required>
+            <option value="" disabled selected>Select Location</option>
+            {% for location in locations %}
+                <option value="{{ location.id }}">{{ location.name }}</option>
+            {% endfor %}
+        </select>
+
+    <button type="submit">Add</button>
+    </form>
+
+{% endblock %}

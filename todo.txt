@@ -1,0 +1,3 @@
+-replace cs50 sql with actual python sqlite
+-add history
+-make more pretty

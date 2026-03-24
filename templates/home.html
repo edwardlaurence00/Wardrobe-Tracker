@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+
+    <h2 class="blue"> Clothing Locations</h2>
+
+    <form action="/" method="post">
+        <table class="main-table" border="2">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in clothes %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.description }}</td>
+                <td>
+                    <select name="location_{{ item.id }}" required>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}" {% if loc.id == item.location_id %}selected{% endif %}>
+                            {{ loc.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    <br>
+    <button type="add submit">Update Locations</button>
+    </form>
+
+{% endblock %}

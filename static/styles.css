@@ -1,0 +1,62 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+th {
+    padding: 20px;
+    background-color: #eeeeee;
+}
+
+tr {
+    padding: 10px;
+}
+
+/* Size for brand */
+nav .navbar-brand {
+    font-size: xx-large;
+}
+
+/* Colors for brand */
+.blue {
+    color: #537fbe;
+}
+.red
+{
+    color: #ea433b;
+}
+.yellow {
+    color: #f5b82e;
+}
+.green {
+    color: #2e944b;
+}
+
+.main-table {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+    background-color: #f8f8f8;
+}
+
+
+.add {
+    margin-top: 20px;
+}
