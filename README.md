@@ -1,7 +1,5 @@
 # WARDROBE TRACKER
 
-#### Video Demo: https://www.youtube.com/watch?v=zCQEjembbuc
-
 ---
 
 ## Description
