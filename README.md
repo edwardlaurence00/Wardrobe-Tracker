@@ -48,21 +48,26 @@ The app uses **SQLite3** with a database named `wardrobe.db`. The tables are:
 
 - **`/login`**
   Renders `login.html` with a username and password field, along with a login button. The login procedure is triggered when a POST request is made (login button pressed).
+  ![log in page](images/login.png)
 
 - **`/register`**
   Renders `register.html` with username, password, and confirm password fields, along with a register button. The register procedure is triggered via POST. The username must be unique, and the password must match the confirm password. Passwords are securely hashed before storage.
+  ![registration page](images/register.png)
 
 - **`/` (Home)**
   Renders `home.html`, displaying all clothes and their current locations. Users can update the location of clothes using a dropdown menu. After clicking the update button, a POST request updates the database.
+    ![home page](images/home.png)
 
 - **`/clothes`**
   Renders `clothes.html`, showing a table of all clothes with a delete button for each item (routes to `/delete_clothes`). Users can add new clothes through a form that sends a POST request to add the item to the database.
+    ![clothes page](images/clothes.png)
 
 - **`/delete_clothes`**
   Deletes a clothing item from the database and then redirects back to `/clothes`.
 
 - **`/locations`**
   Renders `locations.html`, showing a table of all locations with a delete button for each (routes to `/delete_location`). Users can add new locations through a form that sends a POST request.
+    ![locations page](images/locations.png)
 
 - **`/delete_location`**
   Deletes a location from the database. Any clothes attached to that location are automatically moved to the default `self` location. The `self` location cannot be deleted. Afterwards, the user is redirected to `/locations`.
